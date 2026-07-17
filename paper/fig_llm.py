@@ -44,13 +44,13 @@ def style(ax, logx=False):
 
 def main():
     recs = [json.loads(l) for l in open(RESULTS)]
-    assert len(recs) == 24, f"expected 24 records, got {len(recs)}"
+    assert len(recs) == 48, f"expected 48 records, got {len(recs)}"
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.3, 2.6), dpi=200)
 
     # ---- left: solved per band, grouped bars -----------------------------
     x = range(len(BANDS))
-    w = 0.38
+    w = 0.44
     for off, (series, color, key) in enumerate(
             [("SudokuDiT (1.28M)", BLUE, "dit"),
              ("Gemma 4 31B (thinking)", GREEN, "llm")]):
@@ -65,8 +65,8 @@ def main():
                      color=INK)
     ax1.set_xticks(list(x), [lab for _, lab, _ in BANDS])
     ax1.set_xlabel("blanks per board", fontsize=8.5, color=INK)
-    ax1.set_ylim(0, 9.2)
-    ax1.set_yticks(range(0, 9, 2))
+    ax1.set_ylim(0, 18.4)
+    ax1.set_yticks(range(0, 17, 4))
     ax1.set_ylabel("puzzles solved (valid)", fontsize=8.5, color=INK)
     ax1.legend(fontsize=7.5, frameon=False, loc="lower left",
                bbox_to_anchor=(-0.02, 1.0), ncols=2, handlelength=1.2,
@@ -78,22 +78,24 @@ def main():
     total_llm = sum(r["llm"]["valid"] for r in recs)
     xs = [1000] + toks + [32000]
     ys = [0] + list(range(1, len(toks) + 1)) + [total_llm]
-    ax2.axhline(24, color=BLUE, linewidth=1.2, linestyle=(0, (4, 3)))
-    ax2.text(1100, 24.5, "SudokuDiT: 24/24 (7 avg. forward passes)",
+    # (the one length-truncated reply emitted no grid, consistent with censoring)
+    dit_total = sum(r["dit"]["valid"] for r in recs)
+    ax2.axhline(dit_total, color=BLUE, linewidth=1.2, linestyle=(0, (4, 3)))
+    ax2.text(1100, dit_total + 1, f"SudokuDiT: {dit_total}/48 (8.7 avg. forward passes)",
              fontsize=7.5, color=BLUE, va="bottom")
     ax2.step(xs, ys, where="post", color=GREEN, linewidth=1.6)
-    ax2.annotate(f"saturates at {total_llm}/24: remaining\nfailures are "
+    ax2.annotate(f"saturates at {total_llm}/48: remaining\nfailures are "
                  "complete but invalid\n— no budget rescues them",
-                 xy=(toks[-1] + 800, total_llm), xytext=(1300, 20.5),
+                 xy=(toks[-1] + 800, total_llm), xytext=(1300, 40),
                  fontsize=7, color=INK2, va="top", ha="left",
                  arrowprops=dict(arrowstyle="-", color=INK2, linewidth=0.7,
                                  shrinkA=4, shrinkB=3,
                                  connectionstyle="arc3,rad=-0.15"))
     ax2.set_xlim(1000, 35000)
-    ax2.set_ylim(0, 27.5)
-    ax2.set_yticks(range(0, 25, 6))
+    ax2.set_ylim(0, 53)
+    ax2.set_yticks(range(0, 49, 12))
     ax2.set_xlabel("thinking-token budget", fontsize=8.5, color=INK)
-    ax2.set_ylabel("puzzles solved (of 24)", fontsize=8.5, color=INK)
+    ax2.set_ylabel("puzzles solved (of 48)", fontsize=8.5, color=INK)
     style(ax2, logx=True)
 
     fig.tight_layout(pad=0.4, w_pad=1.4)
