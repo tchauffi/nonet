@@ -37,7 +37,8 @@ class SudokuSolver(nn.Module):
         return z_t, masked
 
     def loss(self, x: torch.Tensor, keep: torch.Tensor | None = None,
-             return_metrics: bool = False, label_smoothing: float = 0.0):
+             return_metrics: bool = False, label_smoothing: float = 0.0,
+             weighting: str = "percell"):
         """Weighted masked cross-entropy (continuous-time NELBO, Sahoo et al. 2024).
 
         L = E_t [ -alpha'_t / (1 - alpha_t) * sum_{masked cells} log p_theta(x | z_t) ]
@@ -54,6 +55,12 @@ class SudokuSolver(nn.Module):
         (~0.05-0.1) curbs the model's tendency to saturate to ~1.0 confidence on
         cells that aren't yet determined, improving calibration of the per-cell
         confidence used by :meth:`solve` to order reveals.
+
+        ``weighting`` selects the loss: ``"percell"`` (default) is the unweighted
+        masked cross-entropy normalised by the number of masked cells;
+        ``"nelbo"`` is the continuous-time NELBO weight ``-alpha'(t)/(1-alpha(t))``
+        (= ``1/t`` for the linear schedule) applied to the per-board masked-cell
+        sum, scaled by 1/81 to stay O(1).
         """
         t = self.sample_t(x.shape[0])
         z_t, masked = self.q_sample(x, t, keep=keep)
@@ -65,7 +72,11 @@ class SudokuSolver(nn.Module):
         loss = F.cross_entropy(logits.permute(0, 2, 1), x - 1, reduction="none",
                                label_smoothing=label_smoothing)  # (B, 81)
         loss = loss * masked.float()  # only score masked cells
-        loss = loss.sum(dim=1) / masked.sum(dim=1).clamp(min=1.0)  # normalise per cell
+        if weighting == "nelbo":
+            w = -self.scheduler.d_alpha(t) / (1.0 - self.scheduler.alpha(t)).clamp(min=self.eps)
+            loss = (w * loss.sum(dim=1)) / x.shape[1]
+        else:
+            loss = loss.sum(dim=1) / masked.sum(dim=1).clamp(min=1.0)  # normalise per cell
         loss = loss.mean()
 
         if return_metrics:

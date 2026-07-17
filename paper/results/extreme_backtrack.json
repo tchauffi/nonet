@@ -1,0 +1,24 @@
+{
+ "ckpt": "checkpoints/extreme-test/sudoku_dit_extreme.pt",
+ "n": 4096,
+ "rho": 0.5,
+ "tau": 0.999,
+ "greedy": {
+  "overall": 0.207,
+  "rating<=2": 0.722,
+  "rating3-9": 0.1094,
+  "rating10+": 0.0197
+ },
+ "restart-sample-k32": {
+  "overall": 0.4221,
+  "rating<=2": 0.9093,
+  "rating3-9": 0.3604,
+  "rating10+": 0.2385
+ },
+ "backtrack-32": {
+  "overall": 0.4045,
+  "rating<=2": 0.9171,
+  "rating3-9": 0.3509,
+  "rating10+": 0.209
+ }
+}

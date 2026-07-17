@@ -1,0 +1,20 @@
+{
+ "seed": 7,
+ "tau": 0.999,
+ "n_natural": 4000,
+ "n_remask": 1024,
+ "remask_blanks": 64,
+ "n_generate": 1024,
+ "models": {
+  "conditional": {
+   "natural<=52_valid": 0.9962,
+   "remask64_valid": 0.9873,
+   "generate_valid": 0.0469
+  },
+  "unconditional": {
+   "natural<=52_valid": 0.9975,
+   "remask64_valid": 0.9961,
+   "generate_valid": 0.0361
+  }
+ }
+}

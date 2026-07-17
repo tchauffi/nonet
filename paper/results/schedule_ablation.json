@@ -1,0 +1,36 @@
+{
+ "n": 729,
+ "seed": 7,
+ "per_band": 120,
+ "models": {
+  "sched-cos-high": {
+   "schedule": "cosine-high",
+   "train_steps": 8000,
+   "valid@27": 0.8244,
+   "hard@27": 0.2167,
+   "valid@81": 0.9383,
+   "hard@81": 0.75
+  },
+  "sched-cos-low": {
+   "schedule": "cosine-low",
+   "train_steps": 8000,
+   "valid@27": 0.8052,
+   "hard@27": 0.1333,
+   "valid@81": 0.9246,
+   "hard@81": 0.75
+  },
+  "sched-cos-low+linear-decode": {
+   "schedule": "cosine-low model, linear decode",
+   "valid@27": 0.823,
+   "hard@27": 0.1917
+  },
+  "sched-linear": {
+   "schedule": "linear",
+   "train_steps": 8000,
+   "valid@27": 0.845,
+   "hard@27": 0.2333,
+   "valid@81": 0.9712,
+   "hard@81": 0.9583
+  }
+ }
+}

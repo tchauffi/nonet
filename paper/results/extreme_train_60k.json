@@ -1,0 +1,86 @@
+{
+  "args": {
+    "max_steps": 60000,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 200,
+    "log_every": 100,
+    "eval_every": 5000,
+    "eval_n": 1024,
+    "seed": 42,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "ckpt_dir": "checkpoints/extreme-60k",
+    "out": "paper/results/extreme_train_60k.json"
+  },
+  "history": [
+    {
+      "step": 5000,
+      "valid": 0.1035,
+      "valid_rating<=2": 0.3333,
+      "valid_rating>2": 0.02
+    },
+    {
+      "step": 10000,
+      "valid": 0.1592,
+      "valid_rating<=2": 0.5568,
+      "valid_rating>2": 0.0146
+    },
+    {
+      "step": 15000,
+      "valid": 0.1865,
+      "valid_rating<=2": 0.641,
+      "valid_rating>2": 0.0213
+    },
+    {
+      "step": 20000,
+      "valid": 0.1963,
+      "valid_rating<=2": 0.6813,
+      "valid_rating>2": 0.02
+    },
+    {
+      "step": 25000,
+      "valid": 0.1982,
+      "valid_rating<=2": 0.6557,
+      "valid_rating>2": 0.032
+    },
+    {
+      "step": 30000,
+      "valid": 0.2168,
+      "valid_rating<=2": 0.7106,
+      "valid_rating>2": 0.0373
+    },
+    {
+      "step": 35000,
+      "valid": 0.2021,
+      "valid_rating<=2": 0.696,
+      "valid_rating>2": 0.0226
+    },
+    {
+      "step": 40000,
+      "valid": 0.2139,
+      "valid_rating<=2": 0.6923,
+      "valid_rating>2": 0.0399
+    },
+    {
+      "step": 45000,
+      "valid": 0.2168,
+      "valid_rating<=2": 0.7253,
+      "valid_rating>2": 0.032
+    },
+    {
+      "step": 50000,
+      "valid": 0.2236,
+      "valid_rating<=2": 0.7436,
+      "valid_rating>2": 0.0346
+    },
+    {
+      "step": 55000,
+      "valid": 0.2246,
+      "valid_rating<=2": 0.7656,
+      "valid_rating>2": 0.028
+    }
+  ]
+}

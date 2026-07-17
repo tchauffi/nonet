@@ -1,0 +1,71 @@
+{
+  "args": {
+    "max_steps": 20000,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 200,
+    "log_every": 100,
+    "eval_every": 2000,
+    "eval_n": 1024,
+    "seed": 42,
+    "ckpt_dir": "checkpoints/extreme-test",
+    "out": "paper/results/extreme_train_test.json"
+  },
+  "history": [
+    {
+      "step": 2000,
+      "valid": 0.0117,
+      "valid_rating<=2": 0.044,
+      "valid_rating>2": 0.0
+    },
+    {
+      "step": 4000,
+      "valid": 0.1035,
+      "valid_rating<=2": 0.359,
+      "valid_rating>2": 0.0107
+    },
+    {
+      "step": 6000,
+      "valid": 0.123,
+      "valid_rating<=2": 0.4322,
+      "valid_rating>2": 0.0107
+    },
+    {
+      "step": 8000,
+      "valid": 0.1416,
+      "valid_rating<=2": 0.4652,
+      "valid_rating>2": 0.024
+    },
+    {
+      "step": 10000,
+      "valid": 0.1816,
+      "valid_rating<=2": 0.6154,
+      "valid_rating>2": 0.024
+    },
+    {
+      "step": 12000,
+      "valid": 0.1865,
+      "valid_rating<=2": 0.6154,
+      "valid_rating>2": 0.0306
+    },
+    {
+      "step": 14000,
+      "valid": 0.1992,
+      "valid_rating<=2": 0.674,
+      "valid_rating>2": 0.0266
+    },
+    {
+      "step": 16000,
+      "valid": 0.1875,
+      "valid_rating<=2": 0.6447,
+      "valid_rating>2": 0.0213
+    },
+    {
+      "step": 18000,
+      "valid": 0.207,
+      "valid_rating<=2": 0.6923,
+      "valid_rating>2": 0.0306
+    }
+  ]
+}

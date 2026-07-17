@@ -1,0 +1,44 @@
+{
+ "n": 16000,
+ "seed": 7,
+ "tau": 0.999,
+ "overall": {
+  "n": 16000,
+  "valid": 0.9959,
+  "exact": 0.9414,
+  "mean_steps": 3.68
+ },
+ "by_blanks": {
+  "<=39": {
+   "n": 6375,
+   "valid": 0.9998,
+   "exact": 0.9802,
+   "mean_steps": 1.5
+  },
+  "40-49": {
+   "n": 8745,
+   "valid": 0.9943,
+   "exact": 0.9489,
+   "mean_steps": 3.46
+  },
+  "50-59": {
+   "n": 588,
+   "valid": 0.9779,
+   "exact": 0.8759,
+   "mean_steps": 7.28
+  },
+  ">=60": {
+   "n": 292,
+   "valid": 0.9932,
+   "exact": 0.0034,
+   "mean_steps": 50.45
+  }
+ },
+ "step0_calibration": {
+  "n_puzzles": 200,
+  "n_masked_cells": 7798,
+  "mean_conf": 0.9182,
+  "mean_acc": 0.911,
+  "ece": 0.008
+ }
+}
