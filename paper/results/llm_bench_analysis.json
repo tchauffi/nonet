@@ -1,0 +1,388 @@
+{
+ "n": 48,
+ "llm_model": "gemma4:31b-cloud",
+ "llm_valid_total": 22,
+ "dit_valid_total": 46,
+ "mean_thinking_tokens": 12981.9,
+ "bands": {
+  "easy(<=39)": {
+   "n": 16,
+   "llm_valid": 16,
+   "dit_valid": 16,
+   "mean_thinking_tokens": 9151.5
+  },
+  "mid(40-49)": {
+   "n": 16,
+   "llm_valid": 6,
+   "dit_valid": 16,
+   "mean_thinking_tokens": 13091.2
+  },
+  "hard(50+)": {
+   "n": 16,
+   "llm_valid": 0,
+   "dit_valid": 14,
+   "mean_thinking_tokens": 16702.9
+  }
+ },
+ "failures": {
+  "total": 26,
+  "truncated_no_grid": 1,
+  "complete_but_invalid": 25,
+  "clues_respected": 20,
+  "clues_overwritten": 5,
+  "frac_blanks_correct_mean": 0.566,
+  "frac_blanks_correct_min": 0.159,
+  "frac_blanks_correct_max": 0.961,
+  "wait_count_mean": 30.0,
+  "wait_count_median": 29
+ },
+ "budget_curve": [
+  {
+   "budget": 2000,
+   "solved": 0
+  },
+  {
+   "budget": 5000,
+   "solved": 1
+  },
+  {
+   "budget": 8000,
+   "solved": 5
+  },
+  {
+   "budget": 10000,
+   "solved": 9
+  },
+  {
+   "budget": 12000,
+   "solved": 14
+  },
+  {
+   "budget": 14000,
+   "solved": 20
+  },
+  {
+   "budget": 16000,
+   "solved": 20
+  },
+  {
+   "budget": 18000,
+   "solved": 22
+  },
+  {
+   "budget": 20000,
+   "solved": 22
+  },
+  {
+   "budget": 25000,
+   "solved": 22
+  },
+  {
+   "budget": 30000,
+   "solved": 22
+  }
+ ],
+ "max_tokens_of_any_solve": 17503,
+ "dit_steps_mean": 8.67,
+ "dit_per_puzzle": [
+  {
+   "idx": 13846,
+   "blanks": 37,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 3894,
+   "blanks": 8,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 27344,
+   "blanks": 33,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 15305,
+   "blanks": 43,
+   "steps": 3,
+   "valid": true
+  },
+  {
+   "idx": 15232,
+   "blanks": 42,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 19017,
+   "blanks": 45,
+   "steps": 3,
+   "valid": true
+  },
+  {
+   "idx": 11078,
+   "blanks": 42,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 2246,
+   "blanks": 49,
+   "steps": 5,
+   "valid": true
+  },
+  {
+   "idx": 16862,
+   "blanks": 46,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 30015,
+   "blanks": 47,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 39413,
+   "blanks": 43,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 49140,
+   "blanks": 63,
+   "steps": 52,
+   "valid": true
+  },
+  {
+   "idx": 14792,
+   "blanks": 50,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 32288,
+   "blanks": 53,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 43128,
+   "blanks": 51,
+   "steps": 9,
+   "valid": true
+  },
+  {
+   "idx": 29245,
+   "blanks": 51,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 49258,
+   "blanks": 62,
+   "steps": 51,
+   "valid": true
+  },
+  {
+   "idx": 266,
+   "blanks": 50,
+   "steps": 9,
+   "valid": true
+  },
+  {
+   "idx": 46359,
+   "blanks": 50,
+   "steps": 5,
+   "valid": true
+  },
+  {
+   "idx": 8605,
+   "blanks": 36,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 35129,
+   "blanks": 31,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 25048,
+   "blanks": 38,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 45489,
+   "blanks": 33,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 18225,
+   "blanks": 27,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 9154,
+   "blanks": 21,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 42313,
+   "blanks": 22,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 35648,
+   "blanks": 36,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 10555,
+   "blanks": 26,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 45336,
+   "blanks": 37,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 45381,
+   "blanks": 13,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 24995,
+   "blanks": 35,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 38224,
+   "blanks": 37,
+   "steps": 1,
+   "valid": true
+  },
+  {
+   "idx": 4196,
+   "blanks": 46,
+   "steps": 2,
+   "valid": true
+  },
+  {
+   "idx": 18517,
+   "blanks": 46,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 28368,
+   "blanks": 46,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 24750,
+   "blanks": 45,
+   "steps": 3,
+   "valid": true
+  },
+  {
+   "idx": 42097,
+   "blanks": 41,
+   "steps": 3,
+   "valid": true
+  },
+  {
+   "idx": 24555,
+   "blanks": 44,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 26365,
+   "blanks": 47,
+   "steps": 3,
+   "valid": true
+  },
+  {
+   "idx": 24684,
+   "blanks": 43,
+   "steps": 3,
+   "valid": true
+  },
+  {
+   "idx": 49655,
+   "blanks": 64,
+   "steps": 52,
+   "valid": true
+  },
+  {
+   "idx": 35905,
+   "blanks": 50,
+   "steps": 20,
+   "valid": false
+  },
+  {
+   "idx": 49333,
+   "blanks": 63,
+   "steps": 53,
+   "valid": true
+  },
+  {
+   "idx": 1191,
+   "blanks": 50,
+   "steps": 6,
+   "valid": true
+  },
+  {
+   "idx": 35183,
+   "blanks": 50,
+   "steps": 4,
+   "valid": true
+  },
+  {
+   "idx": 49973,
+   "blanks": 63,
+   "steps": 47,
+   "valid": true
+  },
+  {
+   "idx": 10273,
+   "blanks": 54,
+   "steps": 13,
+   "valid": true
+  },
+  {
+   "idx": 18497,
+   "blanks": 51,
+   "steps": 11,
+   "valid": false
+  }
+ ],
+ "appendix_failure": {
+  "idx": 266,
+  "blanks": 50,
+  "givens": 31,
+  "thinking_tokens": 15899,
+  "done_reason": "stop",
+  "clues_ok": true,
+  "blanks_matching_solution": 21,
+  "violated_groups": 11,
+  "violated_duplicate_digits": 17
+ }
+}

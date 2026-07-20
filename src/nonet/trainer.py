@@ -1,4 +1,5 @@
 import argparse
+import json
 from datetime import datetime
 from pathlib import Path
 
@@ -10,7 +11,10 @@ from torch.optim import AdamW
 from nonet.dataset import get_train_dataloader
 from nonet.model import SudokuDiT
 from nonet.pipeline import MASK_TOKEN, SudokuSolver
-from nonet.schedueler import LinearScheduler
+from nonet.schedueler import CosineHighScheduler, CosineScheduler, LinearScheduler
+
+SCHEDULERS = {"linear": LinearScheduler, "cosine-low": CosineScheduler,
+              "cosine-high": CosineHighScheduler}
 from nonet.sudokuer import SudokuJudge
 
 
@@ -37,6 +41,11 @@ def parse_args():
     p.set_defaults(conditional=True)
     # model size -- kept small on purpose: bigger models sit at the entropy
     # floor (loss ~= log 9) for far longer before the plateau breaks.
+    p.add_argument("--schedule", choices=sorted(SCHEDULERS), default="linear",
+                   help="masking schedule for the forward process")
+    p.add_argument("--loss-weighting", choices=["percell", "nelbo"],
+                   default="percell",
+                   help="percell: unweighted masked CE; nelbo: 1/t-weighted NELBO")
     p.add_argument("--hidden-size", type=int, default=128)
     p.add_argument("--num-heads", type=int, default=4)
     p.add_argument("--num-blocks", type=int, default=4)
@@ -98,7 +107,7 @@ def main():
         num_blocks=args.num_blocks,
         grid_size=9,
     )
-    solver = SudokuSolver(model, LinearScheduler())
+    solver = SudokuSolver(model, SCHEDULERS[args.schedule]())
     judge = SudokuJudge()
 
     optimizer = AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
@@ -111,6 +120,11 @@ def main():
 
     ckpt_dir = Path(args.ckpt_dir) / run_name
     ckpt_dir.mkdir(parents=True, exist_ok=True)
+    if accelerator.is_main_process:
+        # record the run's full configuration next to its checkpoints, so a run
+        # dir is identifiable long after the shell command is forgotten
+        with open(ckpt_dir / "config.json", "w") as f:
+            json.dump({"run": run_name, **vars(args)}, f, indent=1)
 
     model.train()
     val_iter = iter(val_dl)
@@ -132,7 +146,8 @@ def main():
         log_now = step % args.log_every == 0
         with accelerator.accumulate(model):
             out = solver.loss(solutions, keep=keep, return_metrics=log_now,
-                              label_smoothing=args.label_smoothing)
+                              label_smoothing=args.label_smoothing,
+                              weighting=args.loss_weighting)
             loss, train_metrics = out if log_now else (out, None)
             accelerator.backward(loss)
             optimizer.step()

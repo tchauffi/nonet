@@ -32,14 +32,31 @@ uv run python -m nonet.webapp        # then open http://127.0.0.1:8000
 uv run python -m nonet.trainer
 ```
 
-The pretrained weights live on the Hub at
-[**tchauffi/sudoku-dit**](https://huggingface.co/tchauffi/sudoku-dit) (1.28 M params) and are
-downloaded on demand:
+The pretrained weights live on the Hub and are downloaded on demand:
 
 ```python
 from nonet.hub import load_solver
 solver = load_solver()               # -> SudokuSolver, ready to .solve(...)
 ```
+
+| repo | default | trained on | notes |
+|---|---|---|---|
+| [`sudoku-dit-extreme-1k`](https://huggingface.co/tchauffi/sudoku-dit-extreme-1k) | ✅ | 1,000 Sudoku-Extreme puzzles + symmetry aug | far stronger on hard boards |
+| [`sudoku-dit`](https://huggingface.co/tchauffi/sudoku-dit) | | a 3.8 M-board stream of ordinary Sudoku | the paper's released checkpoint |
+| [`maze-dit`](https://huggingface.co/tchauffi/maze-dit) | | 1,000 mazes + dihedral aug | 30×30 path-planning, `load_maze_solver()` |
+
+All are 1.28–1.38 M params. The Extreme-1k model is the default because it ties the original
+on ordinary puzzles (99.6 % valid on a 4,000-puzzle validation sample, and slightly better on
+the 50+ blank tail) while being much better on hard ones. `load_solver` picks the masking
+schedule each model was trained under from its config, so the two are drop-in swappable:
+
+```python
+from nonet.hub import BASE_REPO, load_solver
+solver = load_solver(BASE_REPO)      # the paper's checkpoint, explicitly
+```
+
+The scripts that regenerate `paper/results/` pin `BASE_REPO`, so changing the default never
+silently restates a published number.
 
 > The training/eval scripts download `Ritvik19/Sudoku-Dataset` (~17M puzzles) via 🤗
 > `datasets`. Set `HF_TOKEN` to avoid rate limits.
@@ -147,9 +164,13 @@ import torch
 from nonet.hub import load_solver
 
 solver = load_solver()                                     # pretrained, from the Hub
-puzzle = torch.tensor([[int(c) for c in puzzle_string]])   # (1, 81), 0 = blank
+board = "402609001000000000700002084000080500030005007004060930008021406005000000147030000"
+puzzle = torch.tensor([[int(c) for c in board]])           # (1, 81), 0 = blank
 solution = solver.solve(puzzle, conf_threshold=0.999)      # adaptive reveal
 # or: solver.solve(puzzle, num_steps=81)                   # fixed schedule
+
+"".join(map(str, solution[0].tolist()))
+# 482659371613874295759312684971483562836295147524167938398721456265948713147536829
 ```
 
 ### Publishing a model
@@ -162,6 +183,34 @@ uv run python scripts/push_to_hf.py --ckpt checkpoints/<run>/sudoku_dit_final.pt
 
 Uploads the weights as `model.safetensors`, a `config.json` (carries the dims, incl.
 `num_heads`), and a model card.
+
+---
+
+## Beyond Sudoku: maze path-planning
+
+The same recipe — masked diffusion, confidence-first decoding, a small DiT — transplants to
+[`sapientinc/maze-30x30-hard-1k`](https://huggingface.co/datasets/sapientinc/maze-30x30-hard-1k)
+by swapping the 9-digit vocabulary for 3 tokens (wall / open / path). The model labels *every*
+open cell as on- or off-path, most confident first; it never traces a route.
+
+![GridDiT solving a 30x30 maze, most-confident cells first](assets/maze_solve.gif)
+
+*A 131-cell shortest path recovered in 40 adaptive steps. Same tinting as the Sudoku GIF
+(blue = unsure → green = sure); still-masked cells stay slate. Generate your own with
+`scripts/render_maze_gif.py`.*
+
+```bash
+uv run python -m nonet.mazeapp --benchmark maze30 --port 8001   # interactive demo
+uv run python scripts/train_maze30.py --max-steps 60000 --eval-every 1000
+uv run python scripts/eval_maze30.py --ckpt-file maze_dit_best.pt
+```
+
+Shortest paths on these mazes are massively non-unique (median ~10⁷ per maze), so exact-match
+against the reference answer grades *tie-break mimicry*, not solving. We report
+**`valid_shortest`** instead — a valid simple S→G path whose length equals the BFS optimum,
+both checkable from the question alone. A 1.38M-param GridDiT trained on the 1,000 provided
+mazes (+ dihedral ×8 augmentation) reaches **52.4% valid-shortest / 61.8% valid**, rising to
+57.2% with restart sampling at k=32.
 
 ---
 

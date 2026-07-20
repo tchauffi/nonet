@@ -1,0 +1,47 @@
+{
+ "n": 729,
+ "seed": 7,
+ "per_band": 120,
+ "bands": [
+  "30-34",
+  "35-39",
+  "40-44",
+  "45-49",
+  "50-54",
+  "55-59",
+  "60-64"
+ ],
+ "decoders": {
+  "fixed-1": {
+   "valid": 0.3512,
+   "hard_valid": 0.0,
+   "mean_steps": 1.0,
+   "hard_mean_steps": 1.0,
+   "blank_cell_acc": 0.7907
+  },
+  "fixed-27": {
+   "valid": 0.8477,
+   "hard_valid": 0.2083,
+   "mean_steps": 27.0,
+   "hard_mean_steps": 27.0
+  },
+  "fixed-81": {
+   "valid": 0.9904,
+   "hard_valid": 0.9833,
+   "mean_steps": 79.65,
+   "hard_mean_steps": 80.0
+  },
+  "adaptive-0.99": {
+   "valid": 0.9822,
+   "hard_valid": 0.9833,
+   "mean_steps": 10.84,
+   "hard_mean_steps": 49.58
+  },
+  "adaptive-0.999": {
+   "valid": 0.989,
+   "hard_valid": 0.9833,
+   "mean_steps": 11.45,
+   "hard_mean_steps": 50.41
+  }
+ }
+}

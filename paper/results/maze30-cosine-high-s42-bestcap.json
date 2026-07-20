@@ -1,0 +1,105 @@
+{
+  "args": {
+    "max_steps": 6000,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 200,
+    "lr_final_frac": 0.1,
+    "log_every": 100,
+    "eval_every": 500,
+    "eval_n": 256,
+    "seed": 42,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "schedule": "cosine-high",
+    "no_aug": false,
+    "tau": 0.999,
+    "init_from": "checkpoints/maze30-cosine-high-s42/maze_dit_final.pt",
+    "cache_dir": "data/maze30",
+    "ckpt_dir": "checkpoints/maze30-cosine-high-s42-bestcap",
+    "out": "paper/results/maze30-cosine-high-s42-bestcap.json"
+  },
+  "n_params": 1384323,
+  "best": {
+    "step": 2000,
+    "valid_any": 0.5781,
+    "valid_shortest": 0.4922,
+    "exact": 0.0273
+  },
+  "history": [
+    {
+      "step": 500,
+      "valid_any": 0.5664,
+      "valid_shortest": 0.4805,
+      "exact": 0.0117
+    },
+    {
+      "step": 1000,
+      "valid_any": 0.5781,
+      "valid_shortest": 0.4648,
+      "exact": 0.0195
+    },
+    {
+      "step": 1500,
+      "valid_any": 0.543,
+      "valid_shortest": 0.4727,
+      "exact": 0.0195
+    },
+    {
+      "step": 2000,
+      "valid_any": 0.5781,
+      "valid_shortest": 0.4922,
+      "exact": 0.0273
+    },
+    {
+      "step": 2500,
+      "valid_any": 0.5898,
+      "valid_shortest": 0.4688,
+      "exact": 0.0234
+    },
+    {
+      "step": 3000,
+      "valid_any": 0.5742,
+      "valid_shortest": 0.4766,
+      "exact": 0.0234
+    },
+    {
+      "step": 3500,
+      "valid_any": 0.5547,
+      "valid_shortest": 0.457,
+      "exact": 0.0273
+    },
+    {
+      "step": 4000,
+      "valid_any": 0.582,
+      "valid_shortest": 0.4805,
+      "exact": 0.0156
+    },
+    {
+      "step": 4500,
+      "valid_any": 0.5352,
+      "valid_shortest": 0.4375,
+      "exact": 0.0234
+    },
+    {
+      "step": 5000,
+      "valid_any": 0.5,
+      "valid_shortest": 0.4102,
+      "exact": 0.0156
+    },
+    {
+      "step": 5500,
+      "valid_any": 0.5,
+      "valid_shortest": 0.3945,
+      "exact": 0.0078
+    },
+    {
+      "step": 6000,
+      "valid_any": 0.457,
+      "valid_shortest": 0.3555,
+      "exact": 0.0234
+    }
+  ]
+}

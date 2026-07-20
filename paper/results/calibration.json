@@ -1,0 +1,132 @@
+{
+ "n_puzzles": 200,
+ "n_masked_cells": 7798,
+ "seed": 7,
+ "models": {
+  "base@5000": {
+   "mean_conf": 0.8455,
+   "mean_acc": 0.8361,
+   "ece": 0.0094,
+   "conf_std": 0.1914
+  },
+  "base@10000": {
+   "mean_conf": 0.882,
+   "mean_acc": 0.8783,
+   "ece": 0.0064,
+   "conf_std": 0.1818
+  },
+  "base@15000": {
+   "mean_conf": 0.899,
+   "mean_acc": 0.8919,
+   "ece": 0.01,
+   "conf_std": 0.1746
+  },
+  "base@20000": {
+   "mean_conf": 0.9056,
+   "mean_acc": 0.896,
+   "ece": 0.0096,
+   "conf_std": 0.17
+  },
+  "base@25000": {
+   "mean_conf": 0.9049,
+   "mean_acc": 0.901,
+   "ece": 0.0069,
+   "conf_std": 0.1705
+  },
+  "base@30000": {
+   "mean_conf": 0.9073,
+   "mean_acc": 0.9029,
+   "ece": 0.0089,
+   "conf_std": 0.1714
+  },
+  "base@35000": {
+   "mean_conf": 0.913,
+   "mean_acc": 0.9061,
+   "ece": 0.0077,
+   "conf_std": 0.1655
+  },
+  "base@40000": {
+   "mean_conf": 0.9153,
+   "mean_acc": 0.9083,
+   "ece": 0.0079,
+   "conf_std": 0.1648
+  },
+  "base@45000": {
+   "mean_conf": 0.917,
+   "mean_acc": 0.9123,
+   "ece": 0.0062,
+   "conf_std": 0.1643
+  },
+  "base@50000(final)": {
+   "mean_conf": 0.9182,
+   "mean_acc": 0.911,
+   "ece": 0.008,
+   "conf_std": 0.163
+  },
+  "run-214815-final": {
+   "mean_conf": 0.8915,
+   "mean_acc": 0.9046,
+   "ece": 0.0132,
+   "conf_std": 0.1846
+  },
+  "ls-0.03": {
+   "mean_conf": 0.9022,
+   "mean_acc": 0.9163,
+   "ece": 0.0266,
+   "conf_std": 0.148
+  },
+  "ls-0.1": {
+   "mean_conf": 0.8308,
+   "mean_acc": 0.9069,
+   "ece": 0.0761,
+   "conf_std": 0.1548
+  },
+  "nelbo-8k": {
+   "mean_conf": 0.891,
+   "mean_acc": 0.8878,
+   "ece": 0.0082,
+   "conf_std": 0.175
+  },
+  "plateau-0.3M": {
+   "mean_conf": 0.778,
+   "mean_acc": 0.7489,
+   "ece": 0.03,
+   "conf_std": 0.2034
+  },
+  "plateau-7.4M": {
+   "mean_conf": 0.9336,
+   "mean_acc": 0.9314,
+   "ece": 0.006,
+   "conf_std": 0.1456
+  },
+  "sched-cos-high": {
+   "mean_conf": 0.8659,
+   "mean_acc": 0.8601,
+   "ece": 0.0065,
+   "conf_std": 0.1912
+  },
+  "sched-cos-low": {
+   "mean_conf": 0.885,
+   "mean_acc": 0.8682,
+   "ece": 0.0172,
+   "conf_std": 0.1751
+  },
+  "sched-linear": {
+   "mean_conf": 0.8941,
+   "mean_acc": 0.8774,
+   "ece": 0.0179,
+   "conf_std": 0.1714
+  },
+  "uncond": {
+   "mean_conf": 0.8839,
+   "mean_acc": 0.8946,
+   "ece": 0.0118,
+   "conf_std": 0.1919
+  }
+ },
+ "stratified840_solve_rate_tau0.999": {
+  "base": 0.989,
+  "ls-0.03": 0.9794,
+  "ls-0.1": 0.9849
+ }
+}

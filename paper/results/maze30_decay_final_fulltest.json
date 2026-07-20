@@ -1,0 +1,24 @@
+{
+  "args": {
+    "ckpt_dir": "checkpoints/maze30-cosine-high-s42-decay",
+    "ckpt_file": "maze_dit_final.pt",
+    "split": "test",
+    "batch_size": 256,
+    "tau": 0.999,
+    "cache_dir": "data/maze30",
+    "out": "paper/results/maze30_decay_final_fulltest.json"
+  },
+  "ckpt_config": {
+    "schedule": "cosine-high",
+    "seed": 42,
+    "max_steps": 20000,
+    "side": 30,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "aug": true
+  },
+  "valid_any": 0.549,
+  "valid_shortest": 0.437,
+  "exact": 0.008
+}

@@ -57,13 +57,10 @@ def main():
     floor = math.log(9)
     ax1.axhline(floor, color=INK2, linewidth=0.8, linestyle=(0, (4, 3)))
     ax1.text(60, floor + 0.06, "entropy floor  ln 9", fontsize=7.5, color=INK2)
-    ax1.plot(steps_b, loss_b, color=GREEN, linewidth=1.4, label="512/8/12  (~50M)")
     ax1.plot(steps_s, loss_s, color=BLUE, linewidth=1.4, label="128/4/4  (1.28M, default)")
     ax1.annotate("breakout\n~1.4k steps", xy=(1500, 1.85), xytext=(210, 1.15),
                  fontsize=7.5, color=INK,
                  arrowprops=dict(arrowstyle="-", color=INK2, linewidth=0.7))
-    ax1.text(3600, 2.03, "still on the plateau\nwhen stopped", fontsize=7.5,
-             color=GREEN, ha="left", va="top")
     ax1.set_xlim(50, 60000)
     ax1.set_ylim(0, 2.45)
     ax1.set_xlabel("training step", fontsize=8.5, color=INK)

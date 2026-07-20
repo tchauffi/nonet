@@ -1,0 +1,76 @@
+{
+  "args": {
+    "max_steps": 20000,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 200,
+    "log_every": 100,
+    "eval_every": 2000,
+    "eval_n": 1024,
+    "seed": 42,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "corrupt_legal": true,
+    "corrupt_frac": 0.1,
+    "ckpt_dir": "checkpoints/extreme-eraser-legal",
+    "out": "paper/results/extreme_train_eraser_legal.json"
+  },
+  "history": [
+    {
+      "step": 2000,
+      "valid": 0.0391,
+      "valid_rating<=2": 0.1355,
+      "valid_rating>2": 0.004
+    },
+    {
+      "step": 4000,
+      "valid": 0.0732,
+      "valid_rating<=2": 0.2491,
+      "valid_rating>2": 0.0093
+    },
+    {
+      "step": 6000,
+      "valid": 0.0732,
+      "valid_rating<=2": 0.2564,
+      "valid_rating>2": 0.0067
+    },
+    {
+      "step": 8000,
+      "valid": 0.1045,
+      "valid_rating<=2": 0.3626,
+      "valid_rating>2": 0.0107
+    },
+    {
+      "step": 10000,
+      "valid": 0.1025,
+      "valid_rating<=2": 0.359,
+      "valid_rating>2": 0.0093
+    },
+    {
+      "step": 12000,
+      "valid": 0.1221,
+      "valid_rating<=2": 0.4249,
+      "valid_rating>2": 0.012
+    },
+    {
+      "step": 14000,
+      "valid": 0.1064,
+      "valid_rating<=2": 0.381,
+      "valid_rating>2": 0.0067
+    },
+    {
+      "step": 16000,
+      "valid": 0.1191,
+      "valid_rating<=2": 0.4029,
+      "valid_rating>2": 0.016
+    },
+    {
+      "step": 18000,
+      "valid": 0.127,
+      "valid_rating<=2": 0.4322,
+      "valid_rating>2": 0.016
+    }
+  ]
+}

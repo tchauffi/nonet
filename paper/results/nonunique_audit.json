@@ -1,0 +1,69 @@
+{
+ "n": 200,
+ "seed": 7,
+ "tau": 0.999,
+ "blank_range": [
+  30,
+  50
+ ],
+ "valid": 198,
+ "exact": 189,
+ "valid_not_exact": 9,
+ "all_genuine_second_solutions": true,
+ "cases": [
+  {
+   "idx": 7391,
+   "blanks": 46,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 31165,
+   "blanks": 37,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 33682,
+   "blanks": 49,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 28678,
+   "blanks": 48,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 46603,
+   "blanks": 45,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 22294,
+   "blanks": 39,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 12437,
+   "blanks": 32,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 43682,
+   "blanks": 46,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  },
+  {
+   "idx": 17121,
+   "blanks": 44,
+   "clues_ok": true,
+   "puzzle_has_multiple_solutions": true
+  }
+ ]
+}

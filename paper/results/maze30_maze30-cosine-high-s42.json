@@ -1,0 +1,23 @@
+{
+  "args": {
+    "ckpt_dir": "checkpoints/maze30-cosine-high-s42",
+    "split": "test",
+    "batch_size": 256,
+    "tau": 0.999,
+    "cache_dir": "data/maze30",
+    "out": null
+  },
+  "ckpt_config": {
+    "schedule": "cosine-high",
+    "seed": 42,
+    "max_steps": 20000,
+    "side": 30,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "aug": true
+  },
+  "valid_any": 0.521,
+  "valid_shortest": 0.423,
+  "exact": 0.005
+}

@@ -33,7 +33,7 @@ import urllib.request
 
 import torch
 
-from nonet.hub import load_solver
+from nonet.hub import BASE_REPO, load_solver
 from nonet.sudokuer import SudokuJudge
 
 OLLAMA = "http://localhost:11434/api/chat"
@@ -145,7 +145,7 @@ def main():
     sample = [i for v in bands.values() for i in v]
 
     judge = SudokuJudge()
-    solver = load_solver()
+    solver = load_solver(BASE_REPO)
     device = next(solver.model.parameters()).device
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

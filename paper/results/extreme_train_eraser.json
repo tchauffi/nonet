@@ -1,0 +1,75 @@
+{
+  "args": {
+    "max_steps": 20000,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 200,
+    "log_every": 100,
+    "eval_every": 2000,
+    "eval_n": 1024,
+    "seed": 42,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "corrupt_frac": 0.1,
+    "ckpt_dir": "checkpoints/extreme-eraser",
+    "out": "paper/results/extreme_train_eraser.json"
+  },
+  "history": [
+    {
+      "step": 2000,
+      "valid": 0.0537,
+      "valid_rating<=2": 0.1905,
+      "valid_rating>2": 0.004
+    },
+    {
+      "step": 4000,
+      "valid": 0.1094,
+      "valid_rating<=2": 0.3846,
+      "valid_rating>2": 0.0093
+    },
+    {
+      "step": 6000,
+      "valid": 0.1191,
+      "valid_rating<=2": 0.3956,
+      "valid_rating>2": 0.0186
+    },
+    {
+      "step": 8000,
+      "valid": 0.1221,
+      "valid_rating<=2": 0.4176,
+      "valid_rating>2": 0.0146
+    },
+    {
+      "step": 10000,
+      "valid": 0.1299,
+      "valid_rating<=2": 0.4542,
+      "valid_rating>2": 0.012
+    },
+    {
+      "step": 12000,
+      "valid": 0.1387,
+      "valid_rating<=2": 0.4835,
+      "valid_rating>2": 0.0133
+    },
+    {
+      "step": 14000,
+      "valid": 0.127,
+      "valid_rating<=2": 0.4469,
+      "valid_rating>2": 0.0107
+    },
+    {
+      "step": 16000,
+      "valid": 0.1055,
+      "valid_rating<=2": 0.3663,
+      "valid_rating>2": 0.0107
+    },
+    {
+      "step": 18000,
+      "valid": 0.1211,
+      "valid_rating<=2": 0.4469,
+      "valid_rating>2": 0.0027
+    }
+  ]
+}

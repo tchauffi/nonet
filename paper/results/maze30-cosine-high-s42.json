@@ -1,0 +1,85 @@
+{
+  "args": {
+    "max_steps": 20000,
+    "batch_size": 256,
+    "lr": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 200,
+    "log_every": 100,
+    "eval_every": 2000,
+    "eval_n": 256,
+    "seed": 42,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "schedule": "cosine-high",
+    "no_aug": false,
+    "tau": 0.999,
+    "cache_dir": "data/maze30",
+    "ckpt_dir": null,
+    "out": null
+  },
+  "n_params": 1384323,
+  "history": [
+    {
+      "step": 2000,
+      "valid_any": 0.0,
+      "valid_shortest": 0.0,
+      "exact": 0.0
+    },
+    {
+      "step": 4000,
+      "valid_any": 0.0,
+      "valid_shortest": 0.0,
+      "exact": 0.0
+    },
+    {
+      "step": 6000,
+      "valid_any": 0.0195,
+      "valid_shortest": 0.0195,
+      "exact": 0.0
+    },
+    {
+      "step": 8000,
+      "valid_any": 0.0,
+      "valid_shortest": 0.0,
+      "exact": 0.0
+    },
+    {
+      "step": 10000,
+      "valid_any": 0.2148,
+      "valid_shortest": 0.1953,
+      "exact": 0.0
+    },
+    {
+      "step": 12000,
+      "valid_any": 0.4023,
+      "valid_shortest": 0.3438,
+      "exact": 0.0
+    },
+    {
+      "step": 14000,
+      "valid_any": 0.4883,
+      "valid_shortest": 0.4297,
+      "exact": 0.0
+    },
+    {
+      "step": 16000,
+      "valid_any": 0.6875,
+      "valid_shortest": 0.5312,
+      "exact": 0.0
+    },
+    {
+      "step": 18000,
+      "valid_any": 0.4648,
+      "valid_shortest": 0.3789,
+      "exact": 0.0078
+    },
+    {
+      "step": 20000,
+      "valid_any": 0.5273,
+      "valid_shortest": 0.4219,
+      "exact": 0.0
+    }
+  ]
+}

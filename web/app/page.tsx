@@ -273,6 +273,8 @@ export default function Page() {
           about first, MaskGIT-style. Running entirely in your browser via ONNX.
         </p>
         <div className="links">
+          {/* no trailing slash: the static export emits maze.html, not maze/index.html */}
+          <a href={`${BASE}/maze`}>Maze demo →</a>
           <a href="https://github.com/tchauffi/nonet">GitHub</a>
           <a href="https://huggingface.co/tchauffi/sudoku-dit">Model on 🤗 Hub</a>
         </div>

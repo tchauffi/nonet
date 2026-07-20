@@ -1,0 +1,184 @@
+{
+  "args": {
+    "ckpt_dir": "checkpoints/maze-linear-s42",
+    "data_dir": "data/maze",
+    "n": 2048,
+    "batch_size": 512,
+    "r_grid": 19,
+    "seed": 0,
+    "out": "paper/results/maze_difficulty_profile.json"
+  },
+  "ckpt_config": {
+    "schedule": "linear",
+    "seed": 42,
+    "max_steps": 8000,
+    "side": 15,
+    "hidden_size": 128,
+    "num_heads": 4,
+    "num_blocks": 4
+  },
+  "profile": [
+    {
+      "r": 0.05,
+      "err": 0.0,
+      "ce": 5e-05,
+      "err_path": 0.0,
+      "err_open": 0.0
+    },
+    {
+      "r": 0.1,
+      "err": 5e-05,
+      "ce": 9e-05,
+      "err_path": 0.0,
+      "err_open": 7e-05
+    },
+    {
+      "r": 0.15,
+      "err": 7e-05,
+      "ce": 0.00037,
+      "err_path": 0.0,
+      "err_open": 0.0001
+    },
+    {
+      "r": 0.2,
+      "err": 0.00013,
+      "ce": 0.00028,
+      "err_path": 0.0,
+      "err_open": 0.00017
+    },
+    {
+      "r": 0.25,
+      "err": 0.00012,
+      "ce": 0.00022,
+      "err_path": 8e-05,
+      "err_open": 0.00014
+    },
+    {
+      "r": 0.3,
+      "err": 0.00013,
+      "ce": 0.00041,
+      "err_path": 0.00013,
+      "err_open": 0.00014
+    },
+    {
+      "r": 0.35,
+      "err": 0.00019,
+      "ce": 0.00058,
+      "err_path": 0.00011,
+      "err_open": 0.00022
+    },
+    {
+      "r": 0.4,
+      "err": 0.00023,
+      "ce": 0.00067,
+      "err_path": 5e-05,
+      "err_open": 0.0003
+    },
+    {
+      "r": 0.45,
+      "err": 0.00048,
+      "ce": 0.00147,
+      "err_path": 0.00022,
+      "err_open": 0.00057
+    },
+    {
+      "r": 0.5,
+      "err": 0.00039,
+      "ce": 0.00125,
+      "err_path": 0.00023,
+      "err_open": 0.00044
+    },
+    {
+      "r": 0.55,
+      "err": 0.00065,
+      "ce": 0.00169,
+      "err_path": 0.00043,
+      "err_open": 0.00072
+    },
+    {
+      "r": 0.6,
+      "err": 0.00086,
+      "ce": 0.00254,
+      "err_path": 0.00043,
+      "err_open": 0.00101
+    },
+    {
+      "r": 0.65,
+      "err": 0.00128,
+      "ce": 0.00335,
+      "err_path": 0.00058,
+      "err_open": 0.00152
+    },
+    {
+      "r": 0.7,
+      "err": 0.00204,
+      "ce": 0.00531,
+      "err_path": 0.00096,
+      "err_open": 0.00242
+    },
+    {
+      "r": 0.75,
+      "err": 0.00312,
+      "ce": 0.00837,
+      "err_path": 0.00195,
+      "err_open": 0.00354
+    },
+    {
+      "r": 0.8,
+      "err": 0.00645,
+      "ce": 0.01721,
+      "err_path": 0.00254,
+      "err_open": 0.00783
+    },
+    {
+      "r": 0.85,
+      "err": 0.01215,
+      "ce": 0.03112,
+      "err_path": 0.00591,
+      "err_open": 0.01435
+    },
+    {
+      "r": 0.9,
+      "err": 0.02562,
+      "ce": 0.0642,
+      "err_path": 0.01777,
+      "err_open": 0.02838
+    },
+    {
+      "r": 0.95,
+      "err": 0.05457,
+      "ce": 0.12824,
+      "err_path": 0.04881,
+      "err_open": 0.05661
+    }
+  ],
+  "schedule_stats": {
+    "linear": {
+      "median_r": 0.5,
+      "expected_err": 0.00676
+    },
+    "cosine-low": {
+      "median_r": 0.293,
+      "expected_err": 0.00434
+    },
+    "cosine-high": {
+      "median_r": 0.707,
+      "expected_err": 0.01686
+    }
+  },
+  "prediction": {
+    "registered": "2026-07-18, before training any non-linear schedule on maze",
+    "basis": [
+      "d(r) is monotone increasing, concentrated at r >= 0.8 (err 0.055 at r=0.95 vs 0.0004 at r=0.5)",
+      "every maze decode starts at r = 1.0 with ~95 of 97 open cells blank, so the evaluated regime lives at extreme mask ratios -- structurally the analogue of Sudoku's uniquely-solvable 17-clue regime, where cosine-high won",
+      "expected masked-cell error encountered during training, E_t[d(1-alpha(t))]: cosine-high 0.0169 > linear 0.0068 > cosine-low 0.0043"
+    ],
+    "predicted_ranking_valid": [
+      "cosine-high",
+      "linear",
+      "cosine-low"
+    ],
+    "details": "cosine-high >= linear (gap largest on the long-path band), cosine-low clearly last in every band",
+    "falsified_if": "cosine-low wins any band, or cosine-high falls clearly below linear overall"
+  }
+}

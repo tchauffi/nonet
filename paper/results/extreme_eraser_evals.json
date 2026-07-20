@@ -1,0 +1,110 @@
+{
+ "uniform": {
+  "ckpt": "checkpoints/extreme-eraser-uniform/sudoku_dit_extreme.pt",
+  "n": 4096,
+  "rho": 0.5,
+  "tau": 0.999,
+  "greedy": {
+   "overall": 0.145,
+   "rating<=2": 0.518,
+   "rating3-9": 0.0736,
+   "rating10+": 0.0094
+  },
+  "remask": {
+   "overall": 0.1467,
+   "rating<=2": 0.5229,
+   "rating3-9": 0.0736,
+   "rating10+": 0.0102
+  },
+  "probe-remask": {
+   "overall": 0.1467,
+   "rating<=2": 0.5229,
+   "rating3-9": 0.0755,
+   "rating10+": 0.0098
+  },
+  "targeted-repair": {
+   "overall": 0.1475,
+   "rating<=2": 0.5259,
+   "rating3-9": 0.0755,
+   "rating10+": 0.0098
+  },
+  "restart-sample-k32": {
+   "overall": 0.2803,
+   "rating<=2": 0.72,
+   "rating3-9": 0.2642,
+   "rating10+": 0.1063
+  }
+ },
+ "ramped": {
+  "ckpt": "checkpoints/extreme-eraser/sudoku_dit_extreme.pt",
+  "n": 4096,
+  "rho": 0.5,
+  "tau": 0.999,
+  "greedy": {
+   "overall": 0.1357,
+   "rating<=2": 0.4985,
+   "rating3-9": 0.0453,
+   "rating10+": 0.0083
+  },
+  "remask": {
+   "overall": 0.1365,
+   "rating<=2": 0.5005,
+   "rating3-9": 0.0472,
+   "rating10+": 0.0083
+  },
+  "probe-remask": {
+   "overall": 0.1367,
+   "rating<=2": 0.5015,
+   "rating3-9": 0.0472,
+   "rating10+": 0.0083
+  },
+  "targeted-repair": {
+   "overall": 0.1404,
+   "rating<=2": 0.5112,
+   "rating3-9": 0.0528,
+   "rating10+": 0.0091
+  },
+  "restart-sample-k32": {
+   "overall": 0.2803,
+   "rating<=2": 0.7522,
+   "rating3-9": 0.2208,
+   "rating10+": 0.1023
+  }
+ },
+ "legal": {
+  "ckpt": "checkpoints/extreme-eraser-legal/sudoku_dit_extreme.pt",
+  "n": 4096,
+  "rho": 0.5,
+  "tau": 0.999,
+  "greedy": {
+   "overall": 0.1279,
+   "rating<=2": 0.4761,
+   "rating3-9": 0.034,
+   "rating10+": 0.0071
+  },
+  "remask": {
+   "overall": 0.1299,
+   "rating<=2": 0.482,
+   "rating3-9": 0.0358,
+   "rating10+": 0.0075
+  },
+  "probe-remask": {
+   "overall": 0.1309,
+   "rating<=2": 0.4849,
+   "rating3-9": 0.0377,
+   "rating10+": 0.0075
+  },
+  "targeted-repair": {
+   "overall": 0.1335,
+   "rating<=2": 0.4878,
+   "rating3-9": 0.0415,
+   "rating10+": 0.0098
+  },
+  "restart-sample-k32": {
+   "overall": 0.2578,
+   "rating<=2": 0.7249,
+   "rating3-9": 0.1736,
+   "rating10+": 0.087
+  }
+ }
+}

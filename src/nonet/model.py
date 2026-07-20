@@ -225,6 +225,61 @@ class SudokuDiT(nn.Module):
         x = self.final_layer(x, t_emb)  # (B, 81 * out_channels)
         return x
     
+class GridDiT(nn.Module):
+    """SudokuDiT generalized to any square grid and vocabulary: token + 2-D
+    position embeddings into adaLN-Zero DiT blocks, no box embedding. Vocab is
+    ``num_classes`` clean tokens (1..C) plus the MASK/blank token (0). Used by
+    the maze transfer task; SudokuDiT stays as-is so released checkpoints load.
+    """
+    def __init__(self, hidden_size=128, num_heads=4, mlp_ratio=4.0,
+                 num_blocks=4, grid_size=15, num_classes=3):
+        super().__init__()
+        self.hidden_size = hidden_size
+        self.grid_size = grid_size
+        self.num_classes = num_classes
+        self.num_patches = grid_size * grid_size
+        self.square_embed = nn.Embedding(num_classes + 1, hidden_size)
+        self.pos_embed = nn.Parameter(torch.zeros(1, self.num_patches, hidden_size), requires_grad=False)
+        self.timestep_embedder = TimestepEmbedder(hidden_size)
+        self.blocks = nn.ModuleList([
+            DiTBlock(hidden_size, num_heads, mlp_ratio) for _ in range(num_blocks)
+        ])
+        self.final_layer = FinalLayer(hidden_size, 1, num_classes)
+        self.initialize_weights()
+
+    def initialize_weights(self):
+        def _basic_init(module):
+            if isinstance(module, nn.Linear):
+                nn.init.xavier_uniform_(module.weight)
+                if module.bias is not None:
+                    nn.init.zeros_(module.bias)
+        self.apply(_basic_init)
+
+        pos_embed = get_2d_sincos_pos_embed(self.hidden_size, self.grid_size)
+        self.pos_embed.data.copy_(torch.from_numpy(pos_embed).float().unsqueeze(0))
+        nn.init.normal_(self.square_embed.weight, std=0.02)
+        nn.init.normal_(self.timestep_embedder.mlp[0].weight, std=0.02)
+        nn.init.normal_(self.timestep_embedder.mlp[2].weight, std=0.02)
+        for block in self.blocks:
+            nn.init.zeros_(block.adaLN_modulation[-1].weight)
+            nn.init.zeros_(block.adaLN_modulation[-1].bias)
+        nn.init.zeros_(self.final_layer.adaLN_modulation[-1].weight)
+        nn.init.zeros_(self.final_layer.adaLN_modulation[-1].bias)
+        nn.init.zeros_(self.final_layer.linear.weight)
+        nn.init.zeros_(self.final_layer.linear.bias)
+
+    def forward(self, x, t):
+        """
+        x: (B, grid_size**2) tensor with values in [0, num_classes]
+        t: (B,) tensor of diffusion times
+        """
+        x = self.square_embed(x) + self.pos_embed
+        t_emb = self.timestep_embedder(t)
+        for block in self.blocks:
+            x = block(x, t_emb)
+        return self.final_layer(x, t_emb)
+
+
 if __name__ == "__main__":
     model = SudokuDiT()
     x = torch.randint(0, 10, (2, 81))

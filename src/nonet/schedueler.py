@@ -50,3 +50,25 @@ class CosineScheduler(nn.Module):
 
     def forward(self, t: torch.Tensor) -> torch.Tensor:
         return self.alpha(t)
+
+
+class CosineHighScheduler(nn.Module):
+    """Mirror-image cosine masking schedule.
+
+        alpha_t     = 1 - sin(pi/2 * t)   probability a token is *kept* (clean)
+        1 - alpha_t = sin(pi/2 * t)       probability a token is [MASK]
+
+    The reflection of :class:`CosineScheduler` about the linear schedule: it
+    spends more of its range at *high* mask ratios (median ~0.71 vs cosine's
+    ~0.29), i.e. training samples more nearly-empty boards. Used by the paper's
+    masking-schedule ablation.
+    """
+
+    def alpha(self, t: torch.Tensor) -> torch.Tensor:
+        return 1.0 - torch.sin(0.5 * math.pi * t)
+
+    def d_alpha(self, t: torch.Tensor) -> torch.Tensor:
+        return -0.5 * math.pi * torch.cos(0.5 * math.pi * t)
+
+    def forward(self, t: torch.Tensor) -> torch.Tensor:
+        return self.alpha(t)

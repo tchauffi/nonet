@@ -1,0 +1,51 @@
+{
+ "args": {
+  "ckpt_dir": "checkpoints/maze30-60k-best-s42",
+  "ckpt_file": "maze_dit_final.pt",
+  "k": 32,
+  "tau": 0.999,
+  "batch_size": 256,
+  "seed": 7,
+  "cache_dir": "data/maze30",
+  "out": "paper/results/maze30_restart_kcurve.json"
+ },
+ "ckpt": "checkpoints/maze30-60k-best-s42/maze_dit_final.pt",
+ "curve": [
+  {
+   "k": 1,
+   "valid_any": 0.618,
+   "valid_shortest": 0.524,
+   "failing": 476
+  },
+  {
+   "k": 2,
+   "valid_any": 0.618,
+   "valid_shortest": 0.524,
+   "failing": 476
+  },
+  {
+   "k": 4,
+   "valid_any": 0.621,
+   "valid_shortest": 0.528,
+   "failing": 472
+  },
+  {
+   "k": 8,
+   "valid_any": 0.63,
+   "valid_shortest": 0.539,
+   "failing": 461
+  },
+  {
+   "k": 16,
+   "valid_any": 0.647,
+   "valid_shortest": 0.557,
+   "failing": 443
+  },
+  {
+   "k": 32,
+   "valid_any": 0.664,
+   "valid_shortest": 0.572,
+   "failing": 428
+  }
+ ]
+}
