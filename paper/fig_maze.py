@@ -42,8 +42,8 @@ END = (208, 59, 59)       # start / goal
 RAMP = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec",
         "#5598e7", "#3987e5", "#2a78d6"]
 
-CKPT_DIR = Path("checkpoints/maze30-60k-best-s42")
-CKPT_FILE = "maze_dit_final.pt"
+CKPT_DIR = Path("checkpoints/maze30-30k-valsplit-s42")
+CKPT_FILE = "maze_dit_best.pt"
 SIDE = 30
 TAU = 0.999
 CELL = 26
