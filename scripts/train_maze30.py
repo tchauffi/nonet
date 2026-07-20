@@ -10,6 +10,11 @@ the full-stream result): every batch draws a random dihedral transform
 (any optimal-length simple S->G path; shortest paths are ~1e7-fold degenerate
 in these mazes, so exact match to the stored answer only grades tie-break
 mimicry) alongside exact for HRM comparability.
+
+Checkpoint selection uses a validation set held out from the TRAINING mazes
+(--val-n, un-augmented); the test split is never read during training.
+(Earlier versions selected on a 256-maze subset of the test split -- a
+peak-picking leak flagged in review; results from those runs are biased.)
 """
 from __future__ import annotations
 
@@ -61,7 +66,9 @@ def main():
                         "(1.0 = constant lr after warmup)")
     p.add_argument("--log-every", type=int, default=100)
     p.add_argument("--eval-every", type=int, default=2_000)
-    p.add_argument("--eval-n", type=int, default=256)
+    p.add_argument("--val-n", type=int, default=128,
+                   help="mazes held out from the TRAIN split for checkpoint "
+                        "selection; the test split is never read here")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--hidden-size", type=int, default=128)
     p.add_argument("--num-heads", type=int, default=4)
@@ -85,14 +92,15 @@ def main():
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    tq, ta, _ = load_split("train", Path(args.cache_dir))
-    vq, va, vr = load_split("test", Path(args.cache_dir))
-    tq, ta = tq.to(device), ta.to(device)
+    tq, ta, tr = load_split("train", Path(args.cache_dir))
     g = torch.Generator().manual_seed(args.seed)
-    vsel = torch.randperm(len(vq), generator=g)[: args.eval_n]
-    vq, va, vr = vq[vsel].to(device), va[vsel].to(device), vr[vsel].to(device)
+    perm = torch.randperm(len(tq), generator=g)
+    vsel, tsel = perm[: args.val_n], perm[args.val_n:]
+    vq, va, vr = tq[vsel].to(device), ta[vsel].to(device), tr[vsel].to(device)
+    tq, ta = tq[tsel].to(device), ta[tsel].to(device)
     max_blanks = int((vq == MASK).sum(dim=1).max())
-    print(f"train {len(tq)} mazes (aug={not args.no_aug}) | eval {len(vq)} | "
+    print(f"train {len(tq)} mazes (aug={not args.no_aug}) | "
+          f"val {len(vq)} (held out from train) | "
           f"blanks up to {max_blanks}", flush=True)
 
     model = GridDiT(hidden_size=args.hidden_size, num_heads=args.num_heads,
@@ -180,7 +188,9 @@ def main():
                    "hidden_size": args.hidden_size,
                    "num_heads": args.num_heads,
                    "num_blocks": args.num_blocks,
-                   "aug": not args.no_aug}, f, indent=1)
+                   "aug": not args.no_aug,
+                   "val_n": args.val_n,
+                   "val_indices": vsel.tolist()}, f, indent=1)
     with open(out_path, "w") as f:
         json.dump({"args": vars(args), "n_params": n_params,
                    "best": best, "history": history}, f, indent=2)
