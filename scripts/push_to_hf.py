@@ -330,11 +330,13 @@ def main():
     cfg = (grid_config_from_state_dict if arch == "grid" else config_from_state_dict)(
         sd, args.num_heads)
     params = sum(v.numel() for v in sd.values()) / 1e6
-    if arch == "grid":
-        # the solver needs the masking schedule; the training run records it next
-        # to the weights, so carry it into the published config.
-        side = json.loads((Path(ckpt).parent / "config.json").read_text())
-        cfg["schedule"] = args.schedule or side.get("schedule", "linear")
+    # the solver needs the masking schedule to reconstruct the model's timestep
+    # conditioning; the training run records it next to the weights, so carry it
+    # into the published config rather than letting loaders assume linear.
+    run_cfg = Path(ckpt).parent / "config.json"
+    cfg["schedule"] = args.schedule or (
+        json.loads(run_cfg.read_text()).get("schedule", "linear")
+        if run_cfg.exists() else "linear")
     print(f"checkpoint {ckpt}\nconfig {cfg}  ({params:.2f}M params)")
 
     from huggingface_hub import HfApi, create_repo

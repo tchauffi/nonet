@@ -15,7 +15,7 @@ import random
 import torch
 from datasets import load_dataset
 
-from nonet.hub import load_solver
+from nonet.hub import BASE_REPO, load_solver
 from nonet.sudokuer import SudokuJudge
 
 N = 16000
@@ -51,7 +51,7 @@ def ece(conf: torch.Tensor, correct: torch.Tensor, bins: int = 10) -> float:
 def main():
     ds = load_dataset("Ritvik19/Sudoku-Dataset", split="validation")
     idx = random.Random(SEED).sample(range(len(ds)), N)
-    solver = load_solver(device="cuda" if torch.cuda.is_available() else "cpu")
+    solver = load_solver(BASE_REPO, device="cuda" if torch.cuda.is_available() else "cpu")
     device = next(solver.model.parameters()).device
     judge = SudokuJudge()
 

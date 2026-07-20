@@ -21,7 +21,7 @@ import random
 import torch
 from datasets import load_dataset
 
-from nonet.hub import config_from_state_dict, load_solver
+from nonet.hub import BASE_REPO, config_from_state_dict, load_solver
 from nonet.model import SudokuDiT
 from nonet.pipeline import SudokuSolver
 from nonet.schedueler import LinearScheduler
@@ -62,7 +62,7 @@ def batched_valid(solver, judge, puzzles, device):
 def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     judge = SudokuJudge()
-    solvers = {"conditional": load_solver(device=device),
+    solvers = {"conditional": load_solver(BASE_REPO, device=device),
                "unconditional": load_uncond(device)}
 
     ds = load_dataset("Ritvik19/Sudoku-Dataset", split="validation")

@@ -21,8 +21,11 @@ from torch.optim import AdamW
 
 from nonet.model import SudokuDiT
 from nonet.pipeline import SudokuSolver
-from nonet.schedueler import LinearScheduler
+from nonet.schedueler import CosineHighScheduler, CosineScheduler, LinearScheduler
 from nonet.sudokuer import SudokuJudge
+
+SCHEDULERS = {"linear": LinearScheduler, "cosine-low": CosineScheduler,
+              "cosine-high": CosineHighScheduler}
 
 
 def load_split(name: str) -> tuple[torch.Tensor, torch.Tensor, np.ndarray]:
@@ -118,6 +121,7 @@ def main():
     p.add_argument("--hidden-size", type=int, default=128)
     p.add_argument("--num-heads", type=int, default=4)
     p.add_argument("--num-blocks", type=int, default=4)
+    p.add_argument("--schedule", default="linear", choices=sorted(SCHEDULERS))
     p.add_argument("--corrupt-legal", action="store_true",
                    help="corrupt with digits that are legal on the visible "
                         "board (locally undetectable, like real decode "
@@ -148,7 +152,7 @@ def main():
                       grid_size=9).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     print(f"model {args.hidden_size}/{args.num_heads}/{args.num_blocks}: {n_params/1e6:.2f}M params", flush=True)
-    solver = SudokuSolver(model, LinearScheduler())
+    solver = SudokuSolver(model, SCHEDULERS[args.schedule]())
     judge = SudokuJudge()
     opt = AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     sched = torch.optim.lr_scheduler.LambdaLR(
@@ -199,6 +203,15 @@ def main():
             model.train()
 
     torch.save(model.state_dict(), ckpt_dir / "sudoku_dit_extreme.pt")
+    # also under the ablation naming so eval_schedule_gradient.py --ckpt-glob
+    # can pick the run up directly
+    torch.save(model.state_dict(), ckpt_dir / "sudoku_dit_final.pt")
+    with open(ckpt_dir / "config.json", "w") as f:
+        json.dump({"schedule": args.schedule, "seed": args.seed,
+                   "max_steps": args.max_steps,
+                   "hidden_size": args.hidden_size,
+                   "num_heads": args.num_heads,
+                   "num_blocks": args.num_blocks}, f, indent=1)
     with open(args.out, "w") as f:
         json.dump({"args": vars(args), "history": history}, f, indent=2)
     print("done; wrote", args.out, flush=True)

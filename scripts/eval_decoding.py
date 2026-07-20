@@ -1,9 +1,10 @@
 """Artifact: paper/results/decoding_ablation.json (Table "Fixed vs. adaptive").
 
 Fixed-schedule (N=27, N=81) vs confidence-adaptive (tau=0.99, 0.999) decoding
-on a difficulty-stratified 840-puzzle evaluation: 120 validation puzzles per
-5-blank band from 30-34 up to 60-64 ("hard" = the 60-64 band), so the hard
-tail is over-weighted relative to the natural mix.
+on a difficulty-stratified 729-puzzle evaluation: 120 validation puzzles per
+5-blank band from 30-34 up to 60-64 (except 55-59, where the split has only
+9; "hard" = the 60-64 band), so the hard tail is over-weighted relative to
+the natural mix.
 
 Run from the repo root: uv run python scripts/eval_decoding.py
 """

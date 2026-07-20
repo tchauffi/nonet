@@ -32,14 +32,31 @@ uv run python -m nonet.webapp        # then open http://127.0.0.1:8000
 uv run python -m nonet.trainer
 ```
 
-The pretrained weights live on the Hub at
-[**tchauffi/sudoku-dit**](https://huggingface.co/tchauffi/sudoku-dit) (1.28 M params) and are
-downloaded on demand:
+The pretrained weights live on the Hub and are downloaded on demand:
 
 ```python
 from nonet.hub import load_solver
 solver = load_solver()               # -> SudokuSolver, ready to .solve(...)
 ```
+
+| repo | default | trained on | notes |
+|---|---|---|---|
+| [`sudoku-dit-extreme-1k`](https://huggingface.co/tchauffi/sudoku-dit-extreme-1k) | ✅ | 1,000 Sudoku-Extreme puzzles + symmetry aug | far stronger on hard boards |
+| [`sudoku-dit`](https://huggingface.co/tchauffi/sudoku-dit) | | a 3.8 M-board stream of ordinary Sudoku | the paper's released checkpoint |
+| [`maze-dit`](https://huggingface.co/tchauffi/maze-dit) | | 1,000 mazes + dihedral aug | 30×30 path-planning, `load_maze_solver()` |
+
+All are 1.28–1.38 M params. The Extreme-1k model is the default because it ties the original
+on ordinary puzzles (99.6 % valid on a 4,000-puzzle validation sample, and slightly better on
+the 50+ blank tail) while being much better on hard ones. `load_solver` picks the masking
+schedule each model was trained under from its config, so the two are drop-in swappable:
+
+```python
+from nonet.hub import BASE_REPO, load_solver
+solver = load_solver(BASE_REPO)      # the paper's checkpoint, explicitly
+```
+
+The scripts that regenerate `paper/results/` pin `BASE_REPO`, so changing the default never
+silently restates a published number.
 
 > The training/eval scripts download `Ritvik19/Sudoku-Dataset` (~17M puzzles) via 🤗
 > `datasets`. Set `HF_TOKEN` to avoid rate limits.

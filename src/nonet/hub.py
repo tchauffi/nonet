@@ -15,7 +15,14 @@ from nonet.model import GridDiT, SudokuDiT
 from nonet.pipeline import SudokuSolver
 from nonet.schedueler import CosineHighScheduler, CosineScheduler, LinearScheduler
 
-DEFAULT_REPO = "tchauffi/sudoku-dit"
+# The default solver is the 1k-example Sudoku-Extreme model: it matches the
+# original on ordinary puzzles (99.6% valid, and slightly better on the 50+ blank
+# tail) while being far stronger on hard ones. BASE_REPO is the original, kept
+# addressable because the paper's artifacts were measured on it -- the scripts
+# under scripts/ that regenerate paper/results/ pin it explicitly so that
+# changing this default never silently restates a published number.
+DEFAULT_REPO = "tchauffi/sudoku-dit-extreme-1k"
+BASE_REPO = "tchauffi/sudoku-dit"
 MAZE_REPO = "tchauffi/maze-dit"
 WEIGHTS_FILE = "model.safetensors"
 CONFIG_FILE = "config.json"
@@ -44,15 +51,32 @@ def load_pretrained(repo_id: str = DEFAULT_REPO, device: str = "cpu") -> SudokuD
 
     with open(hf_hub_download(repo_id, CONFIG_FILE)) as f:
         cfg = json.load(f)
+    cfg.pop("schedule", None)                     # solver-side, not a constructor arg
     model = SudokuDiT(**cfg).to(device)
     model.load_state_dict(load_file(hf_hub_download(repo_id, WEIGHTS_FILE), device=device))
     model.eval()
     return model
 
 
+def published_schedule(repo_id: str) -> str:
+    """The masking schedule a published model was trained under. Older repos
+    predate the field and were all linear."""
+    from huggingface_hub import hf_hub_download
+
+    with open(hf_hub_download(repo_id, CONFIG_FILE)) as f:
+        return json.load(f).get("schedule", "linear")
+
+
 def load_solver(repo_id: str = DEFAULT_REPO, device: str = "cpu") -> SudokuSolver:
-    """Convenience: a ready-to-use SudokuSolver around the published model."""
-    return SudokuSolver(load_pretrained(repo_id, device), LinearScheduler())
+    """Convenience: a ready-to-use SudokuSolver around the published model.
+
+    The scheduler comes from the repo's config, because it has to match how the
+    model was trained: it sets the timestep conditioning in fixed-``num_steps``
+    decoding. (Adaptive ``conf_threshold`` decoding derives t from the board's
+    masked fraction and is unaffected.)
+    """
+    return SudokuSolver(load_pretrained(repo_id, device),
+                        SCHEDULERS[published_schedule(repo_id)]())
 
 
 def grid_config_from_state_dict(sd: dict, num_heads: int) -> dict:

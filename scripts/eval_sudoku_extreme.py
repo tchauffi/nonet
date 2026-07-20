@@ -17,7 +17,7 @@ import pandas as pd
 import torch
 from huggingface_hub import hf_hub_download
 
-from nonet.hub import load_solver
+from nonet.hub import BASE_REPO, load_solver
 from nonet.sudokuer import SudokuJudge
 
 
@@ -42,7 +42,7 @@ def main():
           f"{(81 - df['question'].str.count(r'\.')).describe().round(1).to_dict()}")
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    solver = load_solver(device=device)
+    solver = load_solver(BASE_REPO, device=device)
     solver.model.eval()
     print("running on", device)
     judge = SudokuJudge()

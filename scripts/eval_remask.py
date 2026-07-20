@@ -19,7 +19,7 @@ import torch
 import torch.nn.functional as F
 from huggingface_hub import hf_hub_download
 
-from nonet.hub import load_solver
+from nonet.hub import BASE_REPO, load_solver
 from nonet.model import SudokuDiT
 from nonet.pipeline import SudokuSolver
 from nonet.schedueler import LinearScheduler
@@ -313,7 +313,7 @@ def main():
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if args.ckpt == "hub":
-        solver = load_solver(device=device)
+        solver = load_solver(BASE_REPO, device=device)
     else:
         sd = torch.load(args.ckpt, map_location=device)
         hidden = sd["square_embed.weight"].shape[1]

@@ -1,11 +1,13 @@
 """Artifact: paper/results/schedule_ablation.json (Table "Masking-schedule").
 
-Evaluates the three schedule-ablation models trained by the ablation queue
-(checkpoints/ablate/sched-*, 8k steps each, identical data/recipe) with a
-fixed-count decoder at N=27 and N=81, each model decoded under its *own*
-training schedule, on the same difficulty-stratified 840-puzzle set as
-eval_decoding.py (120 puzzles per 5-blank band, 30-34 .. 60-64;
-"hard" = 60-64).
+Evaluates the schedule-ablation models trained by the ablation queue
+(checkpoints/ablate/sched-*, 8k steps each, identical data/recipe; one run
+per seed) with a fixed-count decoder at N=27 and N=81, each model decoded
+under its *own* training schedule, on the same difficulty-stratified
+729-puzzle set as eval_decoding.py (120 puzzles per 5-blank band,
+30-34 .. 60-64, except 55-59 where the split has only 9; "hard" = 60-64).
+Runs are keyed by schedule and training
+seed, with an across-seed mean/min/max summary per schedule.
 
 Run from the repo root: uv run python scripts/eval_schedule.py
 """
@@ -69,7 +71,8 @@ def main():
         model.eval().to(device)
         solver = SudokuSolver(model, SCHEDULERS[cfg["schedule"]]())
 
-        entry = {"schedule": cfg["schedule"], "train_steps": cfg["max_steps"]}
+        entry = {"schedule": cfg["schedule"], "train_steps": cfg["max_steps"],
+                 "seed": cfg["seed"]}
         for n_steps in (27, 81):
             valid = torch.zeros(len(idx), dtype=torch.bool)
             for lo in range(0, len(idx), BATCH):
@@ -81,7 +84,8 @@ def main():
                 valid[sl] = judge.is_solved(grids) & clues_ok
             entry[f"valid@{n_steps}"] = round(valid.float().mean().item(), 4)
             entry[f"hard@{n_steps}"] = round(valid[hard].float().mean().item(), 4)
-        name = os.path.basename(os.path.dirname(os.path.dirname(cfg_path)))
+        base = os.path.basename(os.path.dirname(os.path.dirname(cfg_path)))
+        name = f"{base}-s{cfg['seed']}"
         out["models"][name] = entry
         print(name, entry, flush=True)
 
@@ -103,6 +107,20 @@ def main():
                 "hard@27": round(valid[hard].float().mean().item(), 4)}
             print(name + "+linear-decode",
                   out["models"][name + "+linear-decode"], flush=True)
+
+    # across-seed summary per schedule (own-schedule decode entries only)
+    metrics = ["valid@27", "hard@27", "valid@81", "hard@81"]
+    out["summary"] = {}
+    for sched in sorted({e["schedule"] for e in out["models"].values()
+                         if "seed" in e}):
+        vals = {m: [e[m] for e in out["models"].values()
+                    if e.get("schedule") == sched] for m in metrics}
+        out["summary"][sched] = {
+            "n_seeds": len(next(iter(vals.values()))),
+            **{m: {"mean": round(sum(v) / len(v), 4),
+                   "min": min(v), "max": max(v)}
+               for m, v in vals.items()}}
+        print(sched, out["summary"][sched], flush=True)
 
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1)

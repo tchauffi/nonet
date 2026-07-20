@@ -9,6 +9,11 @@ runs/ablate/plateau-*.
 Breakout step = first logged step with train loss < 2.0 (the entropy floor
 is ln 9 ~ 2.197). Also records the first step with masked-cell accuracy > 0.9.
 
+Seed replicates: every run under checkpoints/ablate/{sched-linear,plateau-*}
+(any seed; sched-linear 8k runs are the 1.28M plateau points) is exported as
+"<name>-s<seed>" with breakout numbers only (no curves), and summarized
+across seeds per model size in "breakout_by_size".
+
 Run from the repo root: uv run python scripts/export_training_dynamics.py
 """
 from __future__ import annotations
@@ -31,6 +36,22 @@ for d in sorted(glob.glob("runs/ablate/plateau-*")) + \
     sub = sorted(glob.glob(d + "/*"))
     if sub:
         RUNS[os.path.basename(d)] = sub[-1]
+
+# seed replicates, located via each checkpoint dir's config.json (the
+# tensorboard dir is <run_dir>/<run name>); breakout numbers only
+SEED_RUNS = {}
+SIZE_BY_HIDDEN = {64: "0.3M", 128: "1.28M", 256: "7.4M"}
+for cfg_path in sorted(glob.glob("checkpoints/ablate/sched-linear/*/config.json")
+                       + glob.glob("checkpoints/ablate/plateau-*/*/config.json")):
+    cfg = json.load(open(cfg_path))
+    tb = os.path.join(cfg["run_dir"], cfg["run"])
+    if not os.path.isdir(tb):
+        tb = os.path.join("runs", "ablate",
+                          os.path.basename(os.path.dirname(os.path.dirname(cfg_path))),
+                          cfg["run"])
+    if os.path.isdir(tb):
+        size = SIZE_BY_HIDDEN[cfg["hidden_size"]]
+        SEED_RUNS[f"{size}-s{cfg['seed']}-{cfg['run']}"] = (tb, size, cfg["seed"])
 
 
 def scalars(run: str, tag: str):
@@ -64,6 +85,19 @@ def main():
               f"final_loss={entry['final_loss']} "
               f"breakout={entry['breakout_step_loss<2.0']} "
               f"acc>0.9@{entry.get('step_cell_acc>0.9')}")
+
+    by_size = {}
+    for name, (tb, size, seed) in SEED_RUNS.items():
+        loss = scalars(tb, "train/loss")
+        if not loss:
+            continue
+        breakout = next((s for s, v in loss if v < 2.0), None)
+        by_size.setdefault(size, []).append(
+            {"seed": seed, "run_dir": tb, "last_step": loss[-1][0],
+             "breakout_step_loss<2.0": breakout})
+        print(f"{name}: last_step={loss[-1][0]} breakout={breakout}")
+    out["breakout_by_size"] = by_size
+
     with open(OUT, "w") as f:
         json.dump(out, f, indent=1)
 
