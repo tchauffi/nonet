@@ -221,7 +221,7 @@ class SudokuSolver(nn.Module):
             logits = self.model(x_t, t_step)                      # (B, L, 9)
             if temperature > 0:
                 probs = F.softmax(logits / temperature, dim=-1)
-                pred = torch.multinomial(probs.reshape(-1, NUM_DIGITS), 1,
+                pred = torch.multinomial(probs.reshape(-1, probs.shape[-1]), 1,
                                          generator=generator).view(B, L) + 1  # class -> digit
                 conf = probs.max(dim=-1).values
             else:

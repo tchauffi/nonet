@@ -165,6 +165,34 @@ Uploads the weights as `model.safetensors`, a `config.json` (carries the dims, i
 
 ---
 
+## Beyond Sudoku: maze path-planning
+
+The same recipe — masked diffusion, confidence-first decoding, a small DiT — transplants to
+[`sapientinc/maze-30x30-hard-1k`](https://huggingface.co/datasets/sapientinc/maze-30x30-hard-1k)
+by swapping the 9-digit vocabulary for 3 tokens (wall / open / path). The model labels *every*
+open cell as on- or off-path, most confident first; it never traces a route.
+
+![GridDiT solving a 30x30 maze, most-confident cells first](assets/maze_solve.gif)
+
+*A 131-cell shortest path recovered in 40 adaptive steps. Same tinting as the Sudoku GIF
+(blue = unsure → green = sure); still-masked cells stay slate. Generate your own with
+`scripts/render_maze_gif.py`.*
+
+```bash
+uv run python -m nonet.mazeapp --benchmark maze30 --port 8001   # interactive demo
+uv run python scripts/train_maze30.py --max-steps 60000 --eval-every 1000
+uv run python scripts/eval_maze30.py --ckpt-file maze_dit_best.pt
+```
+
+Shortest paths on these mazes are massively non-unique (median ~10⁷ per maze), so exact-match
+against the reference answer grades *tie-break mimicry*, not solving. We report
+**`valid_shortest`** instead — a valid simple S→G path whose length equals the BFS optimum,
+both checkable from the question alone. A 1.38M-param GridDiT trained on the 1,000 provided
+mazes (+ dihedral ×8 augmentation) reaches **52.4% valid-shortest / 61.8% valid**, rising to
+57.2% with restart sampling at k=32.
+
+---
+
 ## Performance
 
 A **1.28 M-parameter** model (`hidden=128, heads=4, blocks=4`) trained ~50 k steps, evaluated
