@@ -69,10 +69,13 @@ import torch
 from nonet.hub import load_solver   # pip install git+https://github.com/tchauffi/nonet
 
 solver = load_solver("REPO_ID")     # downloads model.safetensors + config.json
-puzzle = "417000800030005900800000000050000600000700020000000000000060054000200000000000003"
-x = torch.tensor([[int(c) for c in puzzle]])      # (1, 81)
+puzzle = "402609001000000000700002084000080500030005007004060930008021406005000000147030000"
+x = torch.tensor([[int(c) for c in puzzle]])      # (1, 81), 53 blanks
 solution = solver.solve(x, conf_threshold=0.999)  # adaptive reveal (recommended)
 # fixed-budget alternative: solver.solve(x, num_steps=81)
+
+"".join(map(str, solution[0].tolist()))
+# 482659371613874295759312684971483562836295147524167938398721456265948713147536829
 ```
 
 ## Performance
@@ -147,14 +150,17 @@ clamps the given clues and only fills the blanks.
 ```python
 import torch
 from nonet.hub import load_solver   # pip install git+https://github.com/tchauffi/nonet
-from nonet.schedueler import CosineHighScheduler
 
-solver = load_solver("REPO_ID")
-solver.scheduler = CosineHighScheduler()          # this model was trained cosine-high
-puzzle = "..."                                    # 81 chars, 0 = blank
-x = torch.tensor([[int(c) for c in puzzle]])
+solver = load_solver("REPO_ID")   # the config records the cosine-high schedule
+puzzle = "402609001000000000700002084000080500030005007004060930008021406005000000147030000"
+x = torch.tensor([[int(c) for c in puzzle]])      # (1, 81), 53 blanks
 solution = solver.solve(x, conf_threshold=0.999)  # adaptive reveal
+
+"".join(map(str, solution[0].tolist()))
+# 482659371613874295759312684971483562836295147524167938398721456265948713147536829
 ```
+
+This is also the default model for `load_solver()` with no arguments.
 
 ## Performance
 
@@ -312,9 +318,33 @@ CARDS = {
 }
 
 
+def check_arch(sd: dict, arch: str, ckpt: str, variant: str) -> None:
+    """Refuse to publish a checkpoint whose architecture doesn't match the variant.
+
+    The two model families share most parameter names, so a mismatch does not
+    raise on its own -- it produces a *plausible but wrong* config. A GridDiT
+    read as a SudokuDiT reports ``grid_size = 3`` (it measures the 3-token maze
+    vocabulary instead of the board side), which uploads cleanly and then fails
+    for everyone who downloads it. Checked here rather than trusted.
+    """
+    # Both families carry pos_embed, so its presence proves nothing. The 3x3-box
+    # embedding is SudokuDiT-only, and the vocabularies differ (9 digits + MASK
+    # vs 3 maze tokens + MASK); require both to agree.
+    has_box = any(k.startswith("box_embed") for k in sd)
+    vocab = sd["square_embed.weight"].shape[0]
+    expected = "sudoku" if has_box else "grid"
+    want_vocab = 10 if arch == "sudoku" else 4
+    if expected != arch or vocab != want_vocab:
+        raise SystemExit(
+            f"refusing to push: {ckpt} looks like a {expected} model "
+            f"(box_embed {'present' if has_box else 'absent'}, {vocab}-token vocabulary), "
+            f"but --variant {variant} publishes a {arch} model expecting "
+            f"{want_vocab} tokens.\nPass the checkpoint that matches the variant.")
+
+
 def main():
     p = argparse.ArgumentParser(description="Push a SudokuDiT checkpoint to the HF Hub.")
-    p.add_argument("--ckpt", default=None, help="checkpoint .pt (default: newest under checkpoints/)")
+    p.add_argument("--ckpt", required=True, help="checkpoint .pt to publish")
     p.add_argument("--repo", default=DEFAULT_REPO, help="target Hub repo, e.g. user/sudoku-dit")
     p.add_argument("--num-heads", type=int, default=4, help="attention heads used at training")
     p.add_argument("--variant", choices=sorted(CARDS), default="base",
@@ -325,8 +355,9 @@ def main():
     args = p.parse_args()
 
     template, gif, arch = CARDS[args.variant]
-    ckpt = args.ckpt or max(glob.glob("checkpoints/**/*.pt", recursive=True), key=os.path.getmtime)
+    ckpt = args.ckpt
     sd = {k: v.contiguous() for k, v in torch.load(ckpt, map_location="cpu").items()}
+    check_arch(sd, arch, ckpt, args.variant)
     cfg = (grid_config_from_state_dict if arch == "grid" else config_from_state_dict)(
         sd, args.num_heads)
     params = sum(v.numel() for v in sd.values()) / 1e6

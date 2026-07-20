@@ -164,9 +164,13 @@ import torch
 from nonet.hub import load_solver
 
 solver = load_solver()                                     # pretrained, from the Hub
-puzzle = torch.tensor([[int(c) for c in puzzle_string]])   # (1, 81), 0 = blank
+board = "402609001000000000700002084000080500030005007004060930008021406005000000147030000"
+puzzle = torch.tensor([[int(c) for c in board]])           # (1, 81), 0 = blank
 solution = solver.solve(puzzle, conf_threshold=0.999)      # adaptive reveal
 # or: solver.solve(puzzle, num_steps=81)                   # fixed schedule
+
+"".join(map(str, solution[0].tolist()))
+# 482659371613874295759312684971483562836295147524167938398721456265948713147536829
 ```
 
 ### Publishing a model
